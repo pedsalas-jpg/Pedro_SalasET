@@ -1,7 +1,3 @@
-# ==========================================
-# Funciones del programa
-# ==========================================
-
 def leer_opcion():
     while True:
         try:
@@ -51,7 +47,6 @@ def buscar_codigo(diccionario, codigo):
     return False
 
 def obtener_codigo_real(diccionario, codigo):
-    # Función auxiliar para obtener la clave exacta respetando mayúsculas/minúsculas originales
     codigo_upper = codigo.strip().upper()
     for k in diccionario.keys():
         if k.upper() == codigo_upper:
@@ -65,7 +60,6 @@ def actualizar_precio(stock, codigo, nuevo_precio):
         return True
     return False
 
-# ----- Funciones de validación para Opción 4 -----
 def val_codigo(codigo, productos):
     if not codigo or codigo.isspace():
         return False
@@ -105,7 +99,6 @@ def agregar_producto(productos, stock, codigo, nombre, categoria, marca, peso_kg
     if buscar_codigo(productos, codigo):
         return False
     
-    # Formatear código en mayúscula
     cod = codigo.strip().upper()
     val_importado = True if es_importado.strip().lower() == 's' else False
     val_cachorro = True if es_para_cachorro.strip().lower() == 's' else False
@@ -124,12 +117,7 @@ def eliminar_producto(productos, stock, codigo):
     return False
 
 
-# ==========================================
-# Programa Principal
-# ==========================================
-
 def main():
-    # 1. Diccionarios iniciales
     productos = {
         'M001': ['Alimento Premium', 'comida', 'DogPlus', 10, True, False],
         'M002': ['Arena Aglomerante', 'higiene', 'CatClean', 8, False, False],
@@ -263,6 +251,5 @@ def main():
             print("Programa finalizado.")
             break
 
-# Ejecutar el programa principal
 if __name__ == "__main__":
     main()
